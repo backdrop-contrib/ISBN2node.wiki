@@ -11,19 +11,14 @@ build archives of physical books based on these book's ISBN's.
 The module provides
 ------------------------------
 
-- a basic ISBN-based book content type (not to confuse with Drupal's own book
-    content type).
-- a mechanism to fetch the book information from ISBNdb or Open Library through
-    their API's. They have information on millions of titles.
-- a way to fetch images of the book's covers from OpenLibrary, which has about
-    1 million covers available.
+- a basic ISBN-based book content type.
+- a mechanism to fetch the book information from ISBNdb or Open Library through their API's. They have information on millions of titles.
+- a way to fetch images of the book's cover from OpenLibrary, which has about 1 million covers available.
 - a mechanism to add many books at once through a list of ISBN's.
 - a simple form to set up the module, access keys etc.
 
-The content type for this module is called an ISBN2node-book (isbn2node_book) to
-separate it from Drupal's built-in book content type. If you want a less nerdy
-name for the content type, you can rename it under
-admin -> structure -> types -> manage -> isbn2node-book if you please.
+The content type for this module is called an ISBN2node-book (isbn2node_book). If you want a less nerdy
+name for the content type, you can rename it under admin -> structure -> types -> manage -> isbn2node-book if you like.
 
 The content type contains these fields:
 
@@ -37,19 +32,14 @@ The content type contains these fields:
 - Physical description
 - Publishing date
 
-The fields will be matched with fields in the online-databases as best possible.
-The databases do not follow a common standard, but have almost similar
-information.
+The fields will be matched with fields in the online-databases as well as possible. The databases do not follow a common standard, but have similar information.
 
-Once the module is installed, you can of course extend the content type with 
-your own fields, add taxonomies, manipulate its display settings, use its 
-fields in views etc.
+Once the module is installed, you can of course extend the content type with your own fields, add taxonomies, manipulate its display settings, use its fields in views etc.
 
 Manual addition
 ------------------------------
 
-You add a book manually by going to node -> add -> isbn2node_book and enter
-information as for any node.
+You add a book manually by going to node -> add -> isbn2node_book and enter information as for any node.
 
 ISBN-based addition
 ------------------------------
@@ -69,7 +59,9 @@ Failing in either situation will spawn an error and allow you to take action.
 
 Covers will be fetched and shown in the editing form. If you want you can
 deselect this cover and add your own with normal file upload.
+
 Bulk import
+-----------
 
 You can bulk import books by going to node -> add -> isbn2node_book/bulk and
 enter a list of ISBN's, one on each line. The module will then create an
@@ -78,29 +70,25 @@ that give no results and books already in the system based on ISBN.
 When bulk importing books you have an option to include cover images in the
 same run.
 
-This is the absolutely first instance of this module, and still just a crude
-sketch. I have used it intensively to create a register of my own books, and it
-basically seems to work as intended.
-
-
 Title-based addition
 ------------------------------
 
-The module now supports title search (from version 1.2 and on), and will look
-for whole and partial titles and return the list of books found matching a given
-title. The first 10 will be shown with ISBN's, authors and a sample of the cover
+The module now supports title/ keyword search (from version 1.4 and on), and will look
+for whole and partial titles or other keywords and return the list of books found matching a given
+set of keywords. The first 10 will be shown with ISBN's, authors and a sample of the cover
 if possible, and you can then select one and continue to add it as in an
 ISBN-search.
 
-This is the absolutely first instance of this module, and still just a crude
-sketch. I have used it intensively to create a register of my own books,
-and it basically seems to work as intended.
-
+If more than 10 records are found, the user will be prompted to add additional keywords to narrow down the search. For most books, title plus author works well. Other possible keywords include subject and person. See OpenLibrary's search API info here: https://openlibrary.org/search/howto
 
 Future
 ------------------------------
 
 But there are still some caveats and to-do's:
+
+- ISBNdb is minimally supported
+Since the time of this module's original writing, ISBNdb has become a paid subscription, so I have not done any testing with it since the Backdrop port. If you want to use it and it isn't working as
+advertised, please file an issue.
 
 - Support other ISBN-databases
 Right now you can choose between ISBNdb (paid) and Open Library (free). I 
