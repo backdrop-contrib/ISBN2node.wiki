@@ -86,11 +86,12 @@ Future
 
 But there are still some caveats and to-do's:
 
-- ISBNdb is minimally supported
-Since the time of this module's original writing, ISBNdb has become a paid subscription, so I have not done any testing with it since the Backdrop port. If you want to use it and it isn't working as
+#### ISBNdb is minimally supported
+Since ISBNdb is a paid subscription, I have not done any testing with it 
+since the Backdrop port. If you want to use it and it isn't working as
 advertised, please file an issue.
 
-- Support other ISBN-databases
+#### Support other ISBN-databases
 Right now you can choose between ISBNdb (paid) and Open Library (free). I 
 would like to include more libraries, especially non-US ones. The ideal way 
 to do this would be through some kind of plugin-architecture. For now the 
@@ -100,13 +101,13 @@ and allow updates in import methods without updating the module itself. The
 plugins should ideally cover both book data an covers, since there are several 
 sources for both.
 
-- Support several ISBN-databases simultaneously
+#### Support several ISBN-databases simultaneously
 Now you choose one or the other, but the optimal would be to be able to choose
 and prioritize several. That would allow the module to search one, and upon
 failure continue to the next. Many books exist in one database and not the
 other, and this would potentially give more successes.
 
-- Batch process bulk imports
+#### Batch process bulk imports
 The bulk import is a one stop process, and will potentially run out of time when
 the list of ISBN's imported gets long enough. The immediate solution is to limit
 the number of ISBN's allowed per import, but the elegant one would be to use
